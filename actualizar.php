@@ -3,86 +3,63 @@ require_once "conexion.php";
 
 $mensaje = "";
 
-// ACTUALIZAR
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $id = $_POST["id_categoria"] ?? "";
+    $descripcion = $_POST["descripcion"] ?? "";
 
-    $id = $_POST["id_cliente"] ?? "";
-    $nombres = $_POST["nombres"] ?? "";
-    $apellidos = $_POST["apellidos"] ?? "";
-    $direccion = $_POST["direccion"] ?? "";
-    $telefono = $_POST["telefono"] ?? "";
-
-    if ($id != "" && $nombres != "" && $apellidos != "" && $direccion != "" && $telefono != "") {
-
-        $sql = "UPDATE clientes 
-                SET nombres = :nombres, apellidos = :apellidos, direccion = :direccion, telefono = :telefono
-                WHERE id_cliente = :id";
+    if ($id != "" && $descripcion != "") {
+        $sql = "UPDATE categoria 
+                SET descripcion = :descripcion 
+                WHERE id_categoria = :id";
 
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(":nombres", $nombres);
-        $stmt->bindParam(":apellidos", $apellidos);
-        $stmt->bindParam(":direccion", $direccion);
-        $stmt->bindParam(":telefono", $telefono);
+        $stmt->bindParam(":descripcion", $descripcion);
         $stmt->bindParam(":id", $id);
 
         if ($stmt->execute()) {
-            $mensaje = "Cliente actualizado correctamente";
+            $mensaje = "Categoría actualizada correctamente";
         } else {
             $mensaje = "Error al actualizar";
         }
-
     } else {
         $mensaje = "Complete todos los campos";
     }
 }
 
-// MOSTRAR DATOS
-$sql = "SELECT * FROM clientes";
+$sql = "SELECT * FROM categoria";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
-$clientes = $stmt->fetchAll();
+$categorias = $stmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Actualizar Clientes</title>
+    <title>Actualizar Categoría</title>
 </head>
 <body>
 
-<h2>Actualizar Clientes</h2>
+<h2>Actualizar Categoría</h2>
 
 <?php if ($mensaje != "") echo "<p>$mensaje</p>"; ?>
 
 <table border="1">
     <tr>
         <th>ID</th>
-        <th>Nombres</th>
-        <th>Apellidos</th>
-        <th>Dirección</th>
-        <th>Teléfono</th>
+        <th>Descripción</th>
         <th>Acción</th>
     </tr>
 
-    <?php foreach ($clientes as $c): ?>
+    <?php foreach ($categorias as $c): ?>
     <tr>
         <form method="POST">
             <td>
-                <?= $c["id_cliente"] ?>
-                <input type="hidden" name="id_cliente" value="<?= $c["id_cliente"] ?>">
+                <?= $c["id_categoria"] ?>
+                <input type="hidden" name="id_categoria" value="<?= $c["id_categoria"] ?>">
             </td>
             <td>
-                <input type="text" name="nombres" value="<?= $c["nombres"] ?>">
-            </td>
-            <td>
-                <input type="text" name="apellidos" value="<?= $c["apellidos"] ?>">
-            </td>
-            <td>
-                <input type="text" name="direccion" value="<?= $c["direccion"] ?>">
-            </td>
-            <td>
-                <input type="text" name="telefono" value="<?= $c["telefono"] ?>">
+                <input type="text" name="descripcion" value="<?= $c["descripcion"] ?>">
             </td>
             <td>
                 <button type="submit">Actualizar</button>
