@@ -5,22 +5,28 @@ $mensaje = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $descripcion = $_POST["descripcion"] ?? "";
+    $razonsocial = $_POST["razonsocial"] ?? "";
+    $direccion   = $_POST["direccion"] ?? "";
+    $telefono    = $_POST["telefono"] ?? "";
 
-    if ($descripcion != "") {
+    if ($razonsocial != "" && $direccion != "" && $telefono != "") {
 
-        $sql = "INSERT INTO categoria (descripcion) VALUES (:descripcion)";
+        $sql = "INSERT INTO proveedor (razonsocial, direccion, telefono) 
+                VALUES (:razonsocial, :direccion, :telefono)";
+
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(":descripcion", $descripcion);
+        $stmt->bindParam(":razonsocial", $razonsocial);
+        $stmt->bindParam(":direccion", $direccion);
+        $stmt->bindParam(":telefono", $telefono);
 
         if ($stmt->execute()) {
-            $mensaje = "Categoría insertada correctamente";
+            $mensaje = "Proveedor insertado correctamente";
         } else {
             $mensaje = "Error al insertar";
         }
 
     } else {
-        $mensaje = "Ingrese la descripción";
+        $mensaje = "Complete todos los campos";
     }
 }
 ?>
@@ -29,17 +35,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Insertar Categoría</title>
+    <title>Insertar Proveedor</title>
 </head>
 <body>
 
-<h2>Insertar Categoría</h2>
+<h2>Insertar Proveedor</h2>
 
 <?php if ($mensaje != "") echo "<p>$mensaje</p>"; ?>
 
 <form method="POST">
-    <input type="text" name="descripcion" placeholder="Descripción de la categoría">
-    <button type="submit">Guardar</button>
+    <input type="text" name="razonsocial" placeholder="Razón Social"><br><br>
+    <input type="text" name="direccion" placeholder="Dirección"><br><br>
+    <input type="text" name="telefono" placeholder="Teléfono"><br><br>
+
+    <button type="submit">Guardar Proveedor</button>
 </form>
 
 </body>
