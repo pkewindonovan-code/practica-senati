@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD Cliente</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .btn {
+      grid-column: span 2;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .acciones button {
+      margin: 2px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .editar {
+      background: orange;
+      color: white;
+    }
+
+    .eliminar {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>CRUD CLIENTE</h1>
+
+  <!-- FORMULARIO -->
+  <form>
+    <input type="text" placeholder="Nombre">
+    <input type="text" placeholder="Apellido">
+    <input type="text" placeholder="DNI">
+    <input type="text" placeholder="Teléfono">
+
+    <button class="btn" type="button">Guardar Cliente</button>
+  </form>
+
+  <!-- TABLA -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>DNI</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Juan</td>
+        <td>Pérez</td>
+        <td>12345678</td>
+        <td>999999999</td>
+        <td class="acciones">
+          <button class="editar">Editar</button>
+          <button class="eliminar">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>2</td>
+        <td>Maria</td>
+        <td>Gomez</td>
+        <td>87654321</td>
+        <td>988888888</td>
+        <td class="acciones">
+          <button class="editar">Editar</button>
+          <button class="eliminar">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+</body>
+</html>
