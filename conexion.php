@@ -1,16 +1,24 @@
 <?php
 
 $host = "localhost";
+$db   = "bd";
 $user = "root";
 $pass = "";
-$db   = "bd";
+$charset = "utf8mb4";
 
-$conn = new mysqli($host, $user, $pass, $db);
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 
-if ($conn->connect_error) {
-    die("Error de conexión: " . $conn->connect_error);
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+    echo "Conexión exitosa con PDO";
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e->getMessage());
 }
-
-echo "Conexión exitosa";
 
 ?>
