@@ -1,7 +1,7 @@
 <?php
 require_once "conexion.php";
 
-$sql = "SELECT id_cliente, nombres, apellidos, direccion, telefono FROM clientes";
+$sql = "SELECT * FROM clientes";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $clientes = $stmt->fetchAll();
@@ -11,7 +11,7 @@ $clientes = $stmt->fetchAll();
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Clientes</title>
+  <title>Clientes - Todas las columnas</title>
   <style>
     body {
       font-family: Arial;
@@ -20,11 +20,12 @@ $clientes = $stmt->fetchAll();
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1000px;
       margin: auto;
       background: white;
       padding: 20px;
       border-radius: 10px;
+      overflow-x: auto;
     }
 
     table {
@@ -37,10 +38,11 @@ $clientes = $stmt->fetchAll();
       border: 1px solid #ccc;
       padding: 10px;
       text-align: center;
+      white-space: nowrap;
     }
 
     th {
-      background: #28a745;
+      background: #007bff;
       color: white;
     }
 
@@ -53,12 +55,12 @@ $clientes = $stmt->fetchAll();
 <body>
 
 <div class="container">
-  <h2>Listado Completo de Clientes</h2>
+  <h2>Clientes - Todas las columnas</h2>
 
   <table>
     <thead>
       <tr>
-        <th>ID</th>
+        <th>ID Cliente</th>
         <th>Nombres</th>
         <th>Apellidos</th>
         <th>Dirección</th>
